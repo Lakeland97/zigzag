@@ -1,5 +1,4 @@
 # Build output
-build/
 DerivedData/
 *.xcarchive
 *.dSYM/
@@ -66,4 +65,3 @@ CLAUDE.local.md
 # Python bytecode
 __pycache__/
 *.pyc
-build/
