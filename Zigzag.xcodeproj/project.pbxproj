@@ -291,6 +291,7 @@
 		65878FC18F0647110D216414 /* CHANGELOG.es.md in Resources */ = {isa = PBXBuildFile; fileRef = DDD5C3A884462EDEC9C2286B /* CHANGELOG.es.md */; };
 		6598C85C3B959B5CB955185B /* Cookieless.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21E69CFF8CE303F5DB6F0073 /* Cookieless.swift */; };
 		65BFE923B15D9B75D0349C50 /* DockProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27F3073C0E2D268EC8C3B767 /* DockProgress.swift */; };
+		65D0C7C664B4C73C32EBB0F1 /* TokensShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = F58C8B843090D68991D37E1F /* TokensShared.swift */; };
 		666CC5A457A95E2BD07EA5FF /* PasswordCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9875E3DF61E5A98363065101 /* PasswordCapture.swift */; };
 		6676DDE2A35769B6C670FFAF /* PageImageIconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BAFE736F914C5E4DF6E993 /* PageImageIconTests.swift */; };
 		668F6AF894F474367C2F58F3 /* DeveloperTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635884E4DFD996B99AF4A7B7 /* DeveloperTool.swift */; };
@@ -1543,6 +1544,7 @@
 		F51CBCCC0F5050F641CEAB31 /* SafariImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariImporter.swift; sourceTree = "<group>"; };
 		F5442E175B150EB5CA4E9BB9 /* PasswordHealthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordHealthTests.swift; sourceTree = "<group>"; };
 		F587E3B7274596BDE02E2F4F /* ExtensionStormTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionStormTests.swift; sourceTree = "<group>"; };
+		F58C8B843090D68991D37E1F /* TokensShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TokensShared.swift; sourceTree = "<group>"; };
 		F5C531844DCB5F002266118C /* BridgeNamespaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeNamespaces.swift; sourceTree = "<group>"; };
 		F64016A5E5662CB06CF07C33 /* DeveloperBarToolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeveloperBarToolsTests.swift; sourceTree = "<group>"; };
 		F6F389019CE0A78B7823600D /* EdgeHoverRouting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeHoverRouting.swift; sourceTree = "<group>"; };
@@ -1787,6 +1789,7 @@
 				1C0C3E71F0B6355A7C896DD7 /* SavePlaceSheet.swift */,
 				1AC14679F1BBD42EB63BB056 /* SpaceColor.swift */,
 				256245226DA14768B001589E /* Tokens.swift */,
+				F58C8B843090D68991D37E1F /* TokensShared.swift */,
 				AA3D6C3261EBBD379481C67A /* TouchGestures.swift */,
 			);
 			path = Design;
@@ -3295,6 +3298,7 @@
 				CCC088113C422B3314562B78 /* TabTree.swift in Sources */,
 				B8333FBBDA3A6AD9632258A0 /* TileLayout.swift in Sources */,
 				66E5020894B420AEB3943EAC /* Tokens.swift in Sources */,
+				65D0C7C664B4C73C32EBB0F1 /* TokensShared.swift in Sources */,
 				E3CB22F1889EA1CC95A8B978 /* TopBarView.swift in Sources */,
 				93959ED21168D03E689D8038 /* TouchGestures.swift in Sources */,
 				51BD0DD0DD4AB16FB1D97CA8 /* TourDemo.swift in Sources */,
