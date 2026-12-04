@@ -21,6 +21,14 @@ its own shell in `ZigzagIOS/`.
 
 That is the test for every change below: **if this branch were dropped, would `main` be byte-identical?**
 
+## It runs
+
+The screenshot at `docs/ios-port/running.png` is the app on an iPhone 18 Pro simulator (iOS 27.2), taken by
+`scripts/ios-run.sh`: DuckDuckGo loaded over the network, the address bar showing its URL, and the toolbar's back,
+forward, bookmark, share, find, library, tabs and settings controls live. The launch script was fixed to stop
+attaching to the console — `simctl launch --console-pty` never returns while the app is alive, so it hung exactly when
+it should have reported success.
+
 ## What runs today
 
 `ZigzagIOS` builds for `iphonesimulator` and contains:

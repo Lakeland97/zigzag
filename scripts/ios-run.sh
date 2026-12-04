@@ -35,8 +35,11 @@ xcrun simctl install "$device" "$app"
 
 echo "== launching"
 xcrun simctl terminate "$device" wang.zigao.zigzag.ios 2>/dev/null || true
-out=$(xcrun simctl launch --console-pty "$device" wang.zigao.zigzag.ios 2>&1 &)
+# No --console-pty: it attaches to the app's console and never returns while the app is alive, which hangs this
+# script exactly when it should report success. The console goes to a file instead.
+xcrun simctl launch "$device" wang.zigao.zigzag.ios > build/ios-launch.log 2>&1 || true
 sleep 6
+cat build/ios-launch.log
 
 echo "== screenshot"
 mkdir -p build

@@ -12,6 +12,11 @@ Resume point: merge the slice branches below into `ios-poc`, rebuild, then widen
 | handoff | `ios-handoff` | `ZigzagIOS/Handoff/`, `docs/ios-port/MATRIX.md` | **merged**, builds |
 | tests/CI | `ios-tests` | `ZigzagIOSTests/`, `.github/workflows/ios-poc.yml` | dispatched |
 
+## Status
+
+**Runs.** `scripts/ios-run.sh` launches the app on an iPhone 18 Pro simulator (iOS 27.2), loads a real page and
+takes `docs/ios-port/running.png`. `scripts/ios-test.sh` passes 80 tests in 15 suites.
+
 ## Run policy
 
 Running the simulator is a **single pass at the end**, not per slice and not per merge. Building is the per-slice
