@@ -12,6 +12,12 @@ Resume point: merge the slice branches below into `ios-poc`, rebuild, then widen
 | handoff | `ios-handoff` | `ZigzagIOS/Handoff/`, `docs/ios-port/MATRIX.md` | dispatched |
 | tests/CI | `ios-tests` | `ZigzagIOSTests/`, `.github/workflows/ios-poc.yml` | dispatched |
 
+## Run policy
+
+Running the simulator is a **single pass at the end**, not per slice and not per merge. Building is the per-slice
+gate; launching is the integration gate, after every slice is merged and the whole app compiles. A boot spent on a
+half-built app is a boot wasted, and six slices each booting one would cost more than the answer is worth.
+
 Human gates (cannot be closed here):
 
 1. An iOS simulator runtime or a device, to run rather than build. `xcodebuild -downloadPlatform iOS` was started.
