@@ -1,7 +1,8 @@
 # Zigzag on iOS: a proof of concept in the same repository
 
 This branch answers one question: **how much of Zigzag can run on an iPhone or iPad while the Mac app stays the
-same app, built from the same tree?** It is a proof of concept, not a shipping port. It is arranged so the Mac app
+same app, built from the same tree?** It is a proof of concept in the strict sense: it must **launch and work** on a
+simulator — browse, switch tabs, keep bookmarks and history — not merely compile. `scripts/ios-run.sh` is the gate. It is arranged so the Mac app
 barely notices it exists, which is the property that decides whether it can live on `main` at all.
 
 ## The rule that keeps `main` cross-patchable
