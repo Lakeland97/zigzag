@@ -14,6 +14,7 @@
 		34B3BF2B18EFD6F34FCDB1AF /* BrowserModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2787519796C92933804D7A1B /* BrowserModel.swift */; };
 		3EDACCDCB0FFFCF7E79BD901 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F6430FC2B98204E0B79B015 /* SettingsView.swift */; };
 		4D980C6253B74E76A9A6C8AA /* LibraryLists.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AFB2CEC5D3D22362C879F44 /* LibraryLists.swift */; };
+		5AC41DBC913F53BAB90DDED7 /* AddressAndLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7AB0612E428387E4D82C3AB /* AddressAndLibraryTests.swift */; };
 		68BB5E96022A5D03FA40E109 /* PasswordGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364991E752A69C100E06BF36 /* PasswordGenerator.swift */; };
 		6C15421379BF9E1639F915F5 /* SecretString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728A3207C76833A7301CBC61 /* SecretString.swift */; };
 		75B0E02CF85A649A481A92CE /* SearchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F243F40B0A3F837F0B3373 /* SearchEngine.swift */; };
@@ -47,6 +48,7 @@
 		86B6223577AE3A2E789AC19E /* ZigzagIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ZigzagIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		900C17C7979F5D5394B0D21D /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		B6C1CEA772A4DDAB1A48B040 /* Tab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tab.swift; sourceTree = "<group>"; };
+		B7AB0612E428387E4D82C3AB /* AddressAndLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressAndLibraryTests.swift; sourceTree = "<group>"; };
 		BA8996BB3906FF198900971B /* ZigzagIOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZigzagIOSApp.swift; sourceTree = "<group>"; };
 		C87D91B97BB2276C52ED428A /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
 		D3F243F40B0A3F837F0B3373 /* SearchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEngine.swift; sourceTree = "<group>"; };
@@ -93,6 +95,7 @@
 		4CE745AA3C75C3A05F9BB4CC /* ZigzagIOSTests */ = {
 			isa = PBXGroup;
 			children = (
+				B7AB0612E428387E4D82C3AB /* AddressAndLibraryTests.swift */,
 			);
 			path = ZigzagIOSTests;
 			sourceTree = "<group>";
@@ -266,6 +269,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5AC41DBC913F53BAB90DDED7 /* AddressAndLibraryTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
