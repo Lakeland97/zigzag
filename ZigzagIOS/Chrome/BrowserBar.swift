@@ -9,6 +9,9 @@ struct BrowserBar: View {
     @FocusState.Binding var addressFocused: Bool
     @State private var store = LibraryStore.shared
 
+    /// Which screen edge the shell pinned the bar to. Only the hairline moves: it belongs on the side facing the page.
+    var placement: BarPlacement = .top
+
     let onTabs: () -> Void
     let onLibrary: () -> Void
     let onSettings: () -> Void
@@ -27,6 +30,9 @@ struct BrowserBar: View {
         }
         .padding(.vertical, 5)
         .background(.bar)
+        .overlay(alignment: placement == .bottom ? .top : .bottom) {
+            Divider()
+        }
     }
 
     private var editingRow: some View {
