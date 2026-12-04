@@ -194,6 +194,7 @@
 				076A1D632F806DFCDD252B4D /* Library */,
 				C08CA6A1E353AD12E78276E9 /* Resources */,
 				D44F76698D94C2CCF81A3C44 /* Settings */,
+				4696A73CFD44A76264EE81AD /* Shared */,
 				F51DC0DE24267E7700A04265 /* Web */,
 			);
 			path = ZigzagIOS;
@@ -225,6 +226,13 @@
 				746F31EDB5B2A2333A121D85 /* BookmarkTree.swift */,
 			);
 			path = Bookmarks;
+			sourceTree = "<group>";
+		};
+		4696A73CFD44A76264EE81AD /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		4CE745AA3C75C3A05F9BB4CC /* ZigzagIOSTests */ = {
