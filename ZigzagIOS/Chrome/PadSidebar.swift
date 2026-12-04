@@ -24,12 +24,30 @@ enum PadLibrarySection: String, CaseIterable, Identifiable, Hashable {
 }
 
 /// The regular-width sidebar: tabs where the Mac keeps them, Library below, and no sheets to find.
+///
+/// Under `sidebarStyle == .compact` the same column holds the icon rail instead (`CompactSidebarView`), so switching
+/// styles changes what is drawn inside the column rather than the column's width. `NavigationSplitView` places the
+/// sidebar on the leading edge, so the compact rail is told `.leading`; a trailing placement would pass `.trailing`.
 struct PadSidebarView: View {
     @Bindable var model: BrowserModel
     @Binding var destination: PadDestination
     let onSettings: () -> Void
 
+    @Environment(\.sidebarStyle) private var style
+
     var body: some View {
+        Group {
+            switch style {
+            case .compact:
+                CompactSidebarView(model: model, destination: $destination, edge: .leading)
+            case .full:
+                fullSidebar
+            }
+        }
+        .navigationTitle("Zigzag")
+    }
+
+    private var fullSidebar: some View {
         List {
             Section("Tabs") {
                 ForEach(model.tabs) { tab in
@@ -109,7 +127,6 @@ struct PadSidebarView: View {
             }
         }
         .listStyle(.sidebar)
-        .navigationTitle("Zigzag")
         .toolbar {
             EditButton()
         }

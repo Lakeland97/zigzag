@@ -10,6 +10,8 @@
 		0034D0D7E5020924C1DDFFC5 /* WebEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3D26A08FB83237928E4FB0C /* WebEngineTests.swift */; };
 		03A4F013281860C1E6AB24EE /* WebDataStoreChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B480B372032E4A51740E03BC /* WebDataStoreChoice.swift */; };
 		04D5D3146DE3C82148D2D630 /* WebEngineThread.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C32D229D7710CFE36FD02D /* WebEngineThread.swift */; };
+		0D16AAD4535576F6AA84076B /* CompactSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02277A9BF1ECD54C8C8B2E52 /* CompactSidebar.swift */; };
+		11BB0849682A0321DEAC2EDA /* CompactSidebarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C4A7BA3BDA094B13387795 /* CompactSidebarTests.swift */; };
 		133BC22BD94422DB067A2ECD /* ZigzagIOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA8996BB3906FF198900971B /* ZigzagIOSApp.swift */; };
 		1425A1EBE5555B16803073D9 /* SearchEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 325E4585003C4489E0568B9D /* SearchEngineTests.swift */; };
 		1461BE26008AD38CEEDA9BFA /* MiniPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6BDA2CD1D89BD4E62C72640 /* MiniPlayer.swift */; };
@@ -96,6 +98,8 @@
 
 /* Begin PBXFileReference section */
 		0096188894A287B9449F6C8F /* PageSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageSurface.swift; sourceTree = "<group>"; };
+		02277A9BF1ECD54C8C8B2E52 /* CompactSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSidebar.swift; sourceTree = "<group>"; };
+		47C4A7BA3BDA094B13387795 /* CompactSidebarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSidebarTests.swift; sourceTree = "<group>"; };
 		063D8B9553EC29B5221F82CA /* CodeHTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeHTML.swift; sourceTree = "<group>"; };
 		06C32D229D7710CFE36FD02D /* WebEngineThread.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebEngineThread.swift; sourceTree = "<group>"; };
 		0993D45EB79AAFA477D2640C /* ContentBlockingRules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ContentBlockingRules.json; sourceTree = "<group>"; };
@@ -235,6 +239,7 @@
 				B7AB0612E428387E4D82C3AB /* AddressAndLibraryTests.swift */,
 				7E2804505D4D48C5098B9305 /* BrowserModelTests.swift */,
 				30002C54E7017D677330A319 /* ChromeTests.swift */,
+				47C4A7BA3BDA094B13387795 /* CompactSidebarTests.swift */,
 				210A5A3841FE232F5E17D767 /* DownloadsModelTests.swift */,
 				8C4696AFAF49E8DDACFE2A99 /* FakeWebPage.swift */,
 				29F9419274D6E325E8479472 /* HandoffTests.swift */,
@@ -297,6 +302,7 @@
 				950EECB92C0CACBAF3C090DC /* BrowserKeyboardShortcuts.swift */,
 				42453242167D0A25DE07C6EA /* ChromeLayoutSettings.swift */,
 				311A755D084C8BA639E9BC82 /* ChromeStyle.swift */,
+				02277A9BF1ECD54C8C8B2E52 /* CompactSidebar.swift */,
 				C805A720E253FBE105EC23B3 /* FindBar.swift */,
 				B72408CCD6BE367A2CD8576E /* NewTabPage.swift */,
 				F5BA691E0ED0B7789A196507 /* PadSidebar.swift */,
@@ -541,6 +547,7 @@
 				5AC41DBC913F53BAB90DDED7 /* AddressAndLibraryTests.swift in Sources */,
 				D8F7F8D76AFCDDCA3A3D5470 /* BrowserModelTests.swift in Sources */,
 				FF73A6F04F1BFA740D846837 /* ChromeTests.swift in Sources */,
+				11BB0849682A0321DEAC2EDA /* CompactSidebarTests.swift in Sources */,
 				297F9184F5DD46F718058C55 /* DownloadsModelTests.swift in Sources */,
 				231A8AE10C34223CC811D1B9 /* FakeWebPage.swift in Sources */,
 				792017C3019B1BF61F00EA67 /* HandoffTests.swift in Sources */,
@@ -568,6 +575,7 @@
 				E7704C008173A0E3DE40F685 /* ChromeLayoutSettings.swift in Sources */,
 				2F6D0A96211761CD3D286E6A /* ChromeStyle.swift in Sources */,
 				4139385EC7975B0EAAB61834 /* CodeHTML.swift in Sources */,
+				0D16AAD4535576F6AA84076B /* CompactSidebar.swift in Sources */,
 				E2B94122934194B5BD548610 /* ContentBlockingRules.swift in Sources */,
 				3769D4ED67C5721F602B2322 /* ContinuityHandoff.swift in Sources */,
 				D1D5EEDEE9D1DECDEFD2FC04 /* Cookieless.swift in Sources */,
