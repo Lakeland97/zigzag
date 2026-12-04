@@ -1258,6 +1258,32 @@ final class Tab: NSObject {
     /// (ExtensionOrigin). Any other address comes back as it was.
     static func extensionPageAddress(_ url: URL) -> URL { ExtensionOrigin.address(url) }
 
+    /// Whether the icon stays as a new page commits: only on the same site (www. or not, on its own port). The first
+    /// page committed in a tab keeps the icon it was restored with.
+    nonisolated static func keepsIcon(from previous: URL?, to committed: URL) -> Bool {
+        guard let previous else { return true }
+        func site(_ url: URL) -> String { FaviconStore.siteKey(for: url) ?? url.scheme ?? "" }
+        return site(previous) == site(committed)
+    }
+
+
+    // MARK: Shared rules
+
+    // The decisions in `TabRules` are the same on every platform; these forwarders keep the Mac app's call sites as
+    // they were, so nothing here changed but where the answer comes from.
+
+    nonisolated static func sameAddress(_ a: URL, _ b: URL) -> Bool { TabRules.sameAddress(a, b) }
+    nonisolated static func withoutDotSegments(_ path: String) -> String { TabRules.withoutDotSegments(path) }
+    nonisolated static func site(of url: URL) -> String? { TabRules.site(of: url) }
+    nonisolated static func leavesSite(from here: URL, to url: URL) -> Bool { TabRules.leavesSite(from: here, to: url) }
+    nonisolated static func isSignIn(_ url: URL) -> Bool { TabRules.isSignIn(url) }
+    nonisolated static func filename(from disposition: String) -> String? { TabRules.filename(from: disposition) }
+    nonisolated static func skipsDownloadQuestion(kept: Bool?) -> Bool { TabRules.skipsDownloadQuestion(kept: kept) }
+    nonisolated static func needsPictureOutOfSight(hasWebView: Bool, onScreen: Bool, loaded: Bool, hasPicture: Bool) -> Bool {
+        TabRules.needsPictureOutOfSight(hasWebView: hasWebView, onScreen: onScreen, loaded: loaded, hasPicture: hasPicture)
+    }
+    nonisolated static func pictureIsStale(takenDark: Bool?, dark: Bool) -> Bool { TabRules.pictureIsStale(takenDark: takenDark, dark: dark) }
+
     /// What a page may open in a new window or tab (window.open, target=_blank, Open Link in New Tab): anything but
     /// Zigzag's own pages, which open from Zigzag.
     static func mayOpenInNewWebView(_ url: URL?) -> Bool { url?.scheme?.lowercased() != HistoryPage.scheme }
@@ -1343,42 +1369,7 @@ final class Tab: NSObject {
         return parts.url
     }
 
-    nonisolated static func sameAddress(_ a: URL, _ b: URL) -> Bool {
-        if a == b || a.absoluteString == b.absoluteString { return true }
-        func tidy(_ url: URL) -> String? {
-            guard var parts = URLComponents(url: url, resolvingAgainstBaseURL: true) else { return nil }
-            parts.scheme = parts.scheme?.lowercased()
-            parts.host = parts.host?.lowercased()
-            if let port = parts.port, (parts.scheme == "https" && port == 443) || (parts.scheme == "http" && port == 80) { parts.port = nil }
-            if parts.host != nil {
-                parts.percentEncodedPath = withoutDotSegments(parts.percentEncodedPath)
-                if parts.percentEncodedPath.isEmpty { parts.percentEncodedPath = "/" }
-            }
-            return parts.string
-        }
-        guard let left = tidy(a), let right = tidy(b) else { return false }
-        return left == right
-    }
 
-    /// Removes "." and ".." segments (RFC 3986, 5.2.4).
-    nonisolated static func withoutDotSegments(_ path: String) -> String {
-        var output: [Substring] = []
-        let segments = path.split(separator: "/", omittingEmptySubsequences: false)
-        for (index, segment) in segments.enumerated() {
-            let isLast = index == segments.count - 1
-            switch segment {
-            case ".":
-                if isLast { output.append("") }
-            case "..":
-                if output.count > 1 { output.removeLast() }
-                if isLast { output.append("") }
-            default:
-                output.append(segment)
-            }
-        }
-        let joined = output.joined(separator: "/")
-        return path.hasPrefix("/") && !joined.hasPrefix("/") ? "/" + joined : joined
-    }
 
     /// The first load of a tab made with an address, as whoever gave it.
     private func loadFirst(_ url: URL, in webView: WKWebView) {
@@ -1886,16 +1877,7 @@ final class Tab: NSObject {
         }
     }
 
-    /// Whether the overview should picture a page out of sight: it has a live page that's loaded, it isn't on
-    /// screen, and it has no picture yet.
-    nonisolated static func needsPictureOutOfSight(hasWebView: Bool, onScreen: Bool, loaded: Bool, hasPicture: Bool) -> Bool {
-        hasWebView && !onScreen && loaded && !hasPicture
-    }
 
-    /// Whether the snapshot was taken in the other appearance. Unknown counts as current.
-    nonisolated static func pictureIsStale(takenDark: Bool?, dark: Bool) -> Bool {
-        takenDark.map { $0 != dark } ?? false
-    }
 
     /// Compared with the page's appearance (app or Dark Pages), or the window's when Settings or the PDF viewer covers
     /// it.
@@ -2142,13 +2124,6 @@ final class Tab: NSObject {
         errorPage ? errorPageIcon : FaviconStore.shared.cachedIcon(for: url)
     }
 
-    /// Whether the icon stays as a new page commits: only on the same site (www. or not, on its own port). The first
-    /// page committed in a tab keeps the icon it was restored with.
-    nonisolated static func keepsIcon(from previous: URL?, to committed: URL) -> Bool {
-        guard let previous else { return true }
-        func site(_ url: URL) -> String { FaviconStore.siteKey(for: url) ?? url.scheme ?? "" }
-        return site(previous) == site(committed)
-    }
     /// The title waiting to go into History, a moment after the page last changed it.
     private var titleWrite: DispatchWorkItem?
 
@@ -2197,8 +2172,6 @@ extension Tab: WKNavigationDelegate {
         return url
     }
 
-    /// A checked Add to Firefox click goes straight to the install sheet, unless downloads from AMO are kept blocked.
-    nonisolated static func skipsDownloadQuestion(kept: Bool?) -> Bool { kept != false }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, preferences: WKWebpagePreferences) async -> (WKNavigationActionPolicy, WKWebpagePreferences) {
         // The page about to be left is pictured as it is now, before anything of the next one shows. Back and Forward
@@ -2575,27 +2548,8 @@ extension Tab: WKNavigationDelegate {
         ownLoad || ownHistory || (fromInternalPage && !isBackForward)
     }
 
-    /// Registrable domain by the Public Suffix List (bbc.co.uk; myapp.vercel.app is separate from evil.vercel.app). A
-    /// host without one (IP, single label, a suffix itself) is its own site.
-    nonisolated static func site(of url: URL) -> String? {
-        guard var host = url.host()?.lowercased(), !host.isEmpty else { return nil }
-        if host.hasSuffix(".") { host.removeLast() }
-        return HostText.registrableDomain(of: host) ?? host
-    }
 
-    /// Whether a link you click from `here` to `url` goes to another site, so a tab that keeps its site (a pinned
-    /// page, a favorite, a site installed as an app) hands it on. A page that signs you in stays.
-    nonisolated static func leavesSite(from here: URL, to url: URL) -> Bool {
-        site(of: here) != site(of: url) && !isSignIn(url)
-    }
 
-    /// Pages that sign you in to the site you're on, which have to stay in its tab to work.
-    nonisolated static func isSignIn(_ url: URL) -> Bool {
-        let host = url.host()?.lowercased() ?? ""
-        let path = url.path.lowercased()
-        return ["accounts.", "login.", "auth.", "signin.", "sso.", "id.", "appleid."].contains { host.hasPrefix($0) }
-            || ["/login", "/signin", "/sign-in", "/oauth", "/sso"].contains { path.hasPrefix($0) }
-    }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse) async -> WKNavigationResponsePolicy {
         let response = navigationResponse.response
@@ -2751,20 +2705,6 @@ extension Tab: WKNavigationDelegate {
                 })
     }
 
-    /// The filename in a Content-Disposition header (extended or plain).
-    nonisolated static func filename(from disposition: String) -> String? {
-        if let star = disposition.range(of: "filename*=", options: .caseInsensitive) {
-            let rest = disposition[star.upperBound...]
-            let value = rest.split(separator: ";", maxSplits: 1).first.map(String.init) ?? ""
-            let encoded = value.split(separator: "'", maxSplits: 2).last.map(String.init) ?? value
-            return encoded.removingPercentEncoding ?? encoded
-        }
-        guard let plain = disposition.range(of: "filename=", options: .caseInsensitive) else { return nil }
-        var value = disposition[plain.upperBound...].split(separator: ";", maxSplits: 1).first.map(String.init) ?? ""
-        value = value.trimmingCharacters(in: .whitespaces)
-        if value.hasPrefix("\""), value.hasSuffix("\""), value.count >= 2 { value = String(value.dropFirst().dropLast()) }
-        return value.isEmpty ? nil : value
-    }
 
     /// The requesting origin: the frame's if the navigation came from one, else the page's (an ad iframe asks as the
     /// ad).
@@ -3691,6 +3631,12 @@ extension Tab {
 }
 
 extension WKWebView {
+    /// The bit WebKit sets on an audio element that is muted, and how a page's muted flags read with it set or clear.
+    /// The rule is shared (`TabRules`), so a platform's own web view reads the same flags the same way.
+    nonisolated static let audioMutedFlag = TabRules.audioMutedFlag
+    nonisolated static func mutedFlags(_ current: Int, audioMuted: Bool) -> Int { TabRules.mutedFlags(current, audioMuted: audioMuted) }
+    nonisolated static func isAudioMuted(_ flags: Int) -> Bool { TabRules.isAudioMuted(flags) }
+
     /// Mutes everything the page plays, Web Audio included, as WebKit's own tab muting does, and answers whether the
     /// page's sound is muted now. Nil where WebKit doesn't offer it.
     ///
@@ -3715,12 +3661,4 @@ extension WKWebView {
         return unsafeBitCast(method(for: get), to: MutedState.self)(self, get)
     }
 
-    /// `_WKMediaAudioMuted`: the page's sound. The other flags are its capture devices and screen capture.
-    nonisolated static let audioMutedFlag = 1
-
-    nonisolated static func mutedFlags(_ current: Int, audioMuted: Bool) -> Int {
-        audioMuted ? current | audioMutedFlag : current & ~audioMutedFlag
-    }
-
-    nonisolated static func isAudioMuted(_ flags: Int) -> Bool { flags & audioMutedFlag != 0 }
 }

@@ -198,15 +198,7 @@ nonisolated enum HostText {
     /// The host's registrable domain, in the host's own spelling, or nil when it has none (an IP address, a single
     /// label, a public suffix by itself). The list spells international names in Unicode, so a punycode label
     /// ("xn--…") is stood in for by a plain one: only the count of labels the rules match matters.
-    static func registrableDomain(of host: String) -> String? {
-        guard !host.isEmpty, !host.contains(" "), !host.contains(":"), !host.hasPrefix("."), !host.hasSuffix(".") else { return nil }
-        let labels = host.split(separator: ".", omittingEmptySubsequences: false)
-        guard labels.count > 1, !labels.contains(where: \.isEmpty) else { return nil }
-        let masked = labels.map { $0.lowercased().hasPrefix("xn--") ? "zz-idn" : $0.lowercased() }.joined(separator: ".")
-        guard let domain = PublicSuffix.registrableDomain(masked) else { return nil }
-        let count = domain.split(separator: ".").count
-        return labels.suffix(count).joined(separator: ".")
-    }
+    static func registrableDomain(of host: String) -> String? { SiteRules.registrableDomain(of: host) }
 
     /// How a host shows in a width: at what size, what's left of the part before its domain, and of the domain.
     struct Fit: Equatable {
