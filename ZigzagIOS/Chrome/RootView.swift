@@ -14,6 +14,12 @@ struct RootView: View {
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @Environment(\.horizontalSizeClass) private var sizeClass
 
+    // The shell owns the three layout choices once: Settings writes them through the contract's `stored`
+    // setters, and these states mirror them so the bar and both sidebars change without a relaunch.
+    @State private var barPlacement: BarPlacement = .top
+    @State private var sidebarStyle: SidebarStyle = .full
+    @State private var sidebarOrder: SidebarOrder = .topDown
+
     private var isRegular: Bool { sizeClass == .regular }
 
     var body: some View {
@@ -24,6 +30,8 @@ struct RootView: View {
                 compactShell
             }
         }
+        .environment(\.sidebarStyle, sidebarStyle)
+        .environment(\.sidebarOrder, sidebarOrder)
         .tint(ZigzagChrome.tint)
         .continueZigzagActivity(into: model)
         .background(ZigzagChrome.pageGround)
@@ -31,9 +39,13 @@ struct RootView: View {
             BrowserKeyboardShortcuts(model: model, addressFocused: $addressFocused)
         }
         .sheet(isPresented: $model.showingSettings) {
-            SettingsView(model: model)
+            SettingsView(model: model,
+                         barPlacement: $barPlacement,
+                         sidebarStyle: $sidebarStyle,
+                         sidebarOrder: $sidebarOrder)
         }
         .onAppear {
+            readLayoutChoices()
             model.syncAddress()
             recordHistory()
         }
@@ -65,14 +77,8 @@ struct RootView: View {
     // MARK: - Compact
 
     private var compactShell: some View {
-        VStack(spacing: 0) {
-            pageArea
-            BrowserBar(model: model,
-                       addressFocused: $addressFocused,
-                       onTabs: { showingTabs = true },
-                       onLibrary: { model.showingLibrary = true },
-                       onSettings: { model.showingSettings = true })
-        }
+        browserShell(onTabs: { showingTabs = true },
+                     onLibrary: { model.showingLibrary = true })
         .sheet(isPresented: $showingTabs) {
             TabSwitcherView(model: model)
         }
@@ -85,9 +91,8 @@ struct RootView: View {
 
     private var regularShell: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
-            PadSidebarView(model: model,
-                           destination: $padDestination,
-                           onSettings: { model.showingSettings = true })
+            // The bar belongs to the detail column, never across the sidebar.
+            regularSidebar
         } detail: {
             switch padDestination {
             case .browser:
@@ -101,21 +106,63 @@ struct RootView: View {
         .navigationSplitViewStyle(.balanced)
     }
 
-    private var browserDetail: some View {
-        VStack(spacing: 0) {
-            pageArea
-            BrowserBar(model: model,
-                       addressFocused: $addressFocused,
-                       onTabs: { padDestination = .tabs },
-                       onLibrary: { padDestination = .library(.bookmarks) },
-                       onSettings: { model.showingSettings = true })
+    /// Whichever sidebar the style asks for. The full column is `PadSidebarView` today.
+    ///
+    /// The compact rail is a parallel slice (`ZigzagIOS/Chrome/CompactSidebar.swift`, on `ios-compact`); until that
+    /// file exists on this branch, `compactSidebarIfAvailable` returns the full column so the build stands alone.
+    /// When it lands, the only edit here is to return `CompactSidebarView(...)` from `.compact`.
+    @ViewBuilder
+    private var regularSidebar: some View {
+        if let compact = compactSidebarIfAvailable {
+            compact
+        } else {
+            PadSidebarView(model: model,
+                           destination: $padDestination,
+                           onSettings: { model.showingSettings = true })
         }
+    }
+
+    /// The hook for `ZigzagIOS/Chrome/CompactSidebar.swift`. It is `nil` while that file is absent, which is why the
+    /// build never references a type this branch does not have.
+    private var compactSidebarIfAvailable: AnyView? {
+        guard sidebarStyle == .compact else { return nil }
+        // CompactSidebar.swift (ios-compact) is not on this branch yet: fall back to the full column.
+        return nil
+    }
+
+    private var browserDetail: some View {
+        browserShell(onTabs: { padDestination = .tabs },
+                     onLibrary: { padDestination = .library(.bookmarks) })
         .background(ZigzagChrome.pageGround)
+    }
+
+    /// The page and its bar, with the bar reserved at the chosen edge. `safeAreaInset` shortens the page by exactly
+    /// the bar's height, so the page is never covered and the bar never jumps when the keyboard resizes the screen.
+    private func browserShell(onTabs: @escaping () -> Void,
+                              onLibrary: @escaping () -> Void) -> some View {
+        pageArea
+            .safeAreaInset(edge: barPlacement.edge, spacing: 0) {
+                BrowserBar(model: model,
+                           addressFocused: $addressFocused,
+                           placement: barPlacement,
+                           onTabs: onTabs,
+                           onLibrary: onLibrary,
+                           onSettings: { model.showingSettings = true })
+            }
     }
 
     private func openFromOverview(_ tab: Tab) {
         model.select(tab)
         padDestination = .browser
+    }
+
+    // MARK: - Layout choices
+
+    /// Read the stored choices once the shell appears, so a relaunch opens where the last one left off.
+    private func readLayoutChoices() {
+        barPlacement = .stored
+        sidebarStyle = .stored
+        sidebarOrder = .stored
     }
 
     // MARK: - The page
