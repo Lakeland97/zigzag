@@ -1,129 +1,166 @@
 import SwiftUI
 
-/// The iPhone/iPad shell: the page, and the bar that drives it.
+/// The iPhone/iPad shell: one page, one bar, and tabs and Library where each size class expects them.
 ///
-/// Where the Mac has a window with a sidebar, a tab strip, a command bar and floating panels, this has one screen.
-/// Tabs live behind a sheet; bookmarks, history and downloads behind another.
+/// Compact widths keep the Mac's panels behind sheets. Regular widths put tabs and Library in a
+/// `NavigationSplitView` sidebar, and the tab overview becomes a grid in the detail column. Both read the same
+/// `BrowserModel`; nothing about a tab lives in a view.
 struct RootView: View {
     @State private var model = BrowserModel(startURL: URL(string: "https://duckduckgo.com")!)
+    @State private var store = LibraryStore.shared
     @FocusState private var addressFocused: Bool
+    @State private var showingTabs = false
+    @State private var padDestination: PadDestination = .browser
+    @State private var columnVisibility: NavigationSplitViewVisibility = .all
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    private var isRegular: Bool { sizeClass == .regular }
 
     var body: some View {
-        VStack(spacing: 0) {
-            pageArea
-            BrowserBar(model: model, addressFocused: $addressFocused)
+        Group {
+            if isRegular {
+                regularShell
+            } else {
+                compactShell
+            }
         }
-        .sheet(isPresented: $model.showingLibrary) {
-            LibraryView(model: model)
+        .tint(ZigzagChrome.tint)
+        .background(ZigzagChrome.pageGround)
+        .background {
+            BrowserKeyboardShortcuts(model: model, addressFocused: $addressFocused)
         }
         .sheet(isPresented: $model.showingSettings) {
             SettingsView(model: model)
         }
-        .sheet(isPresented: Binding(get: { false }, set: { _ in })) {
-            EmptyView()
+        .onAppear {
+            model.syncAddress()
+            recordHistory()
         }
-        .onChange(of: model.selectedID) { _, _ in model.syncAddress() }
-        .background(Color(.systemBackground))
+        .onChange(of: model.selectedID) { _, _ in
+            if isRegular { padDestination = .browser }
+            if addressFocused {
+                addressFocused = false
+                model.isEditingAddress = false
+            }
+            model.syncAddress()
+            model.isFinding = false
+            model.findQuery = ""
+        }
+        .onChange(of: model.selected?.url) { _, _ in
+            model.syncAddress()
+            recordHistory()
+        }
+        .onChange(of: model.selected?.title) { _, _ in
+            recordHistory()
+        }
+        .onChange(of: model.showingLibrary) { _, showing in
+            // The lists ask to close the Library; on iPad the Library is a column, so show it as one.
+            guard isRegular, showing else { return }
+            padDestination = .library(.bookmarks)
+            model.showingLibrary = false
+        }
     }
+
+    // MARK: - Compact
+
+    private var compactShell: some View {
+        VStack(spacing: 0) {
+            pageArea
+            BrowserBar(model: model,
+                       addressFocused: $addressFocused,
+                       onTabs: { showingTabs = true },
+                       onLibrary: { model.showingLibrary = true },
+                       onSettings: { model.showingSettings = true })
+        }
+        .sheet(isPresented: $showingTabs) {
+            TabSwitcherView(model: model)
+        }
+        .sheet(isPresented: $model.showingLibrary) {
+            LibraryView(model: model)
+        }
+    }
+
+    // MARK: - Regular
+
+    private var regularShell: some View {
+        NavigationSplitView(columnVisibility: $columnVisibility) {
+            PadSidebarView(model: model,
+                           destination: $padDestination,
+                           onSettings: { model.showingSettings = true })
+        } detail: {
+            switch padDestination {
+            case .browser:
+                browserDetail
+            case .tabs:
+                PadTabsDetail(model: model, onOpen: openFromOverview)
+            case .library(let section):
+                PadLibraryDetail(model: model, section: section, onDone: { padDestination = .browser })
+            }
+        }
+        .navigationSplitViewStyle(.balanced)
+    }
+
+    private var browserDetail: some View {
+        VStack(spacing: 0) {
+            pageArea
+            BrowserBar(model: model,
+                       addressFocused: $addressFocused,
+                       onTabs: { padDestination = .tabs },
+                       onLibrary: { padDestination = .library(.bookmarks) },
+                       onSettings: { model.showingSettings = true })
+        }
+        .background(ZigzagChrome.pageGround)
+    }
+
+    private func openFromOverview(_ tab: Tab) {
+        model.select(tab)
+        padDestination = .browser
+    }
+
+    // MARK: - The page
 
     @ViewBuilder
     private var pageArea: some View {
-        if let tab = model.selected {
-            WebViewHost(page: tab.page)
-                .id(tab.id)
-                .overlay(alignment: .top) {
-                    if tab.isLoading, tab.progress < 1 {
-                        ProgressView(value: tab.progress)
-                            .progressViewStyle(.linear)
-                            .tint(.accentColor)
-                            .frame(height: 2)
-                    }
+        ZStack {
+            if let tab = model.selected {
+                if tab.url == nil, tab.errorText == nil {
+                    NewTabPage(model: model)
+                } else {
+                    PageSurface(tab: tab)
+                        .id(tab.id)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .overlay {
+                            if let error = tab.errorText {
+                                PageErrorState(message: error,
+                                               canGoBack: tab.canGoBack,
+                                               onRetry: { tab.reload() },
+                                               onBack: { tab.goBack() })
+                            }
+                        }
                 }
-                .overlay {
-                    if let error = tab.errorText {
-                        ContentUnavailableView("Can't Open Page", systemImage: "wifi.exclamationmark", description: Text(error))
-                    }
+            } else {
+                NoTabsState(onNewTab: { model.newTab() })
+            }
+        }
+        .overlay(alignment: .top) {
+            VStack(spacing: 0) {
+                if let tab = model.selected, tab.isLoading, tab.progress > 0, tab.progress < 1 {
+                    ProgressView(value: tab.progress)
+                        .progressViewStyle(.linear)
+                        .tint(ZigzagChrome.tint)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 2)
                 }
-        } else {
-            ContentUnavailableView("No Tabs", systemImage: "rectangle.on.rectangle")
+                if model.isFinding, model.selected?.url != nil, model.selected?.errorText == nil {
+                    FindBar(model: model)
+                }
+            }
         }
     }
-}
 
-/// A page's `UIView`, placed in SwiftUI. One per tab; the `.id` on the caller swaps it when the tab changes.
-struct WebViewHost: UIViewRepresentable {
-    let page: any WebPage
-
-    func makeUIView(context: Context) -> UIView { page.view }
-
-    func updateUIView(_ uiView: UIView, context: Context) {}
-}
-
-/// The address bar and its buttons, at the bottom where a thumb reaches them.
-struct BrowserBar: View {
-    @Bindable var model: BrowserModel
-    @FocusState.Binding var addressFocused: Bool
-
-    var body: some View {
-        VStack(spacing: 6) {
-            HStack(spacing: 10) {
-                Button { model.selected?.goBack() } label: {
-                    Image(systemName: "chevron.backward")
-                }
-                .disabled(model.selected?.canGoBack != true)
-
-                Button { model.selected?.goForward() } label: {
-                    Image(systemName: "chevron.forward")
-                }
-                .disabled(model.selected?.canGoForward != true)
-
-                addressField
-
-                Button {
-                    if model.selected?.isLoading == true { model.selected?.stop() } else { model.selected?.reload() }
-                } label: {
-                    Image(systemName: model.selected?.isLoading == true ? "xmark" : "arrow.clockwise")
-                }
-            }
-            .padding(.horizontal, 12)
-
-            HStack {
-                Button { model.showingLibrary = true } label: {
-                    Label("Library", systemImage: "book")
-                }
-                Spacer()
-                Text(model.selected?.displayHost ?? "")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                Spacer()
-                Button { model.showingSettings = true } label: {
-                    Label("Settings", systemImage: "gearshape")
-                }
-            }
-            .font(.caption)
-            .padding(.horizontal, 16)
-        }
-        .padding(.vertical, 8)
-        .background(.bar)
-    }
-
-    private var addressField: some View {
-        HStack(spacing: 6) {
-            if model.selected?.isSecure == true {
-                Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.secondary)
-            }
-            TextField("Search or Enter Address", text: $model.addressText)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.URL)
-                .focused($addressFocused)
-                .onSubmit { model.submitAddress(); addressFocused = false }
-                .onTapGesture { model.isEditingAddress = true }
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 7)
-        .background(Color(.secondarySystemBackground), in: Capsule())
+    private func recordHistory() {
+        guard let tab = model.selected, let url = tab.url else { return }
+        store.record(title: tab.displayTitle, url: url)
     }
 }
 
