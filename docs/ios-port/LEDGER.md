@@ -5,7 +5,7 @@ Resume point: merge the slice branches below into `ios-poc`, rebuild, then widen
 | Slice | Branch | Directory | State |
 |---|---|---|---|
 | skeleton | `ios-poc` | whole tree | **done**, builds for iphonesimulator |
-| web engine | `ios-web` | `ZigzagIOS/Web/` | dispatched |
+| web engine | `ios-web` | `ZigzagIOS/Web/` | **merged**, builds |
 | chrome | `ios-chrome` | `ZigzagIOS/Chrome/` | dispatched |
 | library | `ios-library` | `ZigzagIOS/Library/` | **merged**, builds |
 | shared core | `ios-shared` | `ZigzagIOS/Shared/`, `project.yml`, `docs/ios-port/SHARED.md` | dispatched |
