@@ -53,6 +53,8 @@ targets:
       path: ZigzagIOS/Info.plist
       properties:
         CFBundleDisplayName: Zigzag
+        NSUserActivityTypes:
+          - NSUserActivityTypeBrowsingWeb
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true

@@ -25,6 +25,7 @@ struct RootView: View {
             }
         }
         .tint(ZigzagChrome.tint)
+        .continueZigzagActivity(into: model)
         .background(ZigzagChrome.pageGround)
         .background {
             BrowserKeyboardShortcuts(model: model, addressFocused: $addressFocused)

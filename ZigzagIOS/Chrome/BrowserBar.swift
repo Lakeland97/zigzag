@@ -77,6 +77,10 @@ struct BrowserBar: View {
                 .foregroundStyle(isBookmarked ? ZigzagChrome.tint : Color.primary)
                 .disabled(pageURL == nil)
 
+                if let tab {
+                    PictureInPictureButton(tab: tab)
+                }
+
                 shareButton
 
                 barButton("magnifyingglass", label: "Find in Page") {
