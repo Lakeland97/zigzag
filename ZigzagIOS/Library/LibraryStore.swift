@@ -84,6 +84,9 @@ final class LibraryStore {
 
     init(fileURL: URL? = nil) {
         self.fileURL = fileURL ?? Self.defaultFileURL
+        // Application Support does not exist in a fresh container; without this every save failed silently.
+        try? FileManager.default.createDirectory(at: self.fileURL.deletingLastPathComponent(),
+                                                 withIntermediateDirectories: true)
         load()
     }
 

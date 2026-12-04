@@ -49,10 +49,10 @@ final class DownloadsModel {
     // MARK: WKDownload
 
     /// `WKDownload` asks where to put the file. Answer in the app's Downloads folder, unique.
-    func destination(suggestedFilename: String) -> URL? {
+    func destination(suggestedFilename: String, sourceURL: URL? = nil) -> URL? {
         let folder = Self.ensureFolder()
         let destination = Self.uniqueDestination(for: suggestedFilename, in: folder)
-        let id = begin(filename: destination.lastPathComponent, sourceURL: nil)
+        let id = begin(filename: destination.lastPathComponent, sourceURL: sourceURL)
         destinations[id] = destination
         pending[destination.lastPathComponent] = id
         return destination
