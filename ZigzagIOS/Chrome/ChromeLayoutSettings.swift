@@ -43,9 +43,26 @@ enum SidebarStyle: String, CaseIterable, Identifiable {
     }
 }
 
+/// Which edge the sidebar sits on. Controls inside it belong on the outside edge — the one away from the page — so a
+/// control means the same thing relative to the screen whichever side the sidebar is on.
+enum SidebarEdge: String, CaseIterable, Identifiable {
+    case leading
+    case trailing
+
+    var id: String { rawValue }
+    var title: String { self == .leading ? "Left" : "Right" }
+
+    static var stored: SidebarEdge {
+        get { UserDefaults.standard.string(forKey: "IOS.SidebarEdge").flatMap(SidebarEdge.init(rawValue:)) ?? .leading }
+        set { UserDefaults.standard.set(newValue.rawValue, forKey: "IOS.SidebarEdge") }
+    }
+}
+
 extension EnvironmentValues {
     /// The sidebar's order, so the sidebar and the shell agree without either owning the other's state.
     @Entry var sidebarOrder: SidebarOrder = .topDown
     /// The sidebar's width style.
     @Entry var sidebarStyle: SidebarStyle = .full
+    /// The edge the sidebar sits on; controls inside it go on the outside edge.
+    @Entry var sidebarEdge: SidebarEdge = .leading
 }
