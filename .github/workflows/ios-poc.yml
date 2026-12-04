@@ -1,0 +1,72 @@
+# The iOS proof of concept's tests, on demand only.
+#
+# Opt-in until the port leaves the PoC stage. There are deliberately no `push` or `pull_request` triggers: the iOS
+# branch must never be able to turn mainline red. Run it from the Actions tab while working on the port.
+name: iOS PoC tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test ZigzagIOS
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # The runner's own Xcode is the one to trust; nothing here installs a toolchain.
+      - name: Show the runner's Xcode
+        run: xcodebuild -version
+
+      - name: Install xcodegen if the runner doesn't have it
+        run: command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+
+      - name: Generate the iOS project
+        run: xcodegen generate
+
+      # The SDK build is the gate the PoC is judged by. It needs no simulator runtime.
+      - name: Build the app and its tests
+        run: |
+          xcodebuild -project ZigzagIOS.xcodeproj -scheme ZigzagIOS \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO \
+            build-for-testing
+
+      - name: Pick the first available iPhone simulator
+        id: simulator
+        run: |
+          # Stop at the unavailable runtimes, so a stale device can never be picked.
+          udid=$(xcrun simctl list devices available | awk -F '[()]' '/^-- Unavailable/{exit} /iPhone/{print $2; exit}')
+          if [[ -z "$udid" ]]; then
+            echo "::error::No iPhone simulator is available on this runner; install an iOS runtime in Xcode."
+            exit 1
+          fi
+          echo "Using simulator $udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: Run the tests without rebuilding
+        run: |
+          xcodebuild -project ZigzagIOS.xcodeproj -scheme ZigzagIOS \
+            -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO \
+            -resultBundlePath build/ios-tests.xcresult \
+            test-without-building
+
+      - name: Upload the result bundle on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-test-results
+          path: build/ios-tests.xcresult
+          retention-days: 14
+          if-no-files-found: warn
