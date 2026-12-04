@@ -35,24 +35,30 @@ struct BarGeometry: Equatable {
         max(0, container.height - safeArea.top - safeArea.bottom)
     }
 
+    /// The bar spans the screen's safe width. On a landscape phone the horizontal safe insets are the notch's ears:
+    /// the status bar and home indicator belong to the vertical edges, so the bar runs edge to edge beside them.
+    /// Taking the safe width for a nav bar is right on the side a sidebar occupies and wrong at the top or bottom,
+    /// where the system already keeps the bar's own content out of the ears.
     func barFrame(for placement: BarPlacement) -> CGRect {
-        let x = container.minX + safeArea.leading
+        let x = container.minX
+        let width = max(0, container.width)
         switch placement {
         case .top:
             return CGRect(x: x,
                           y: container.minY + safeArea.top,
-                          width: contentWidth,
+                          width: width,
                           height: barHeight)
         case .bottom:
             return CGRect(x: x,
                           y: container.maxY - safeArea.bottom - barHeight,
-                          width: contentWidth,
+                          width: width,
                           height: barHeight)
         }
     }
 
     func pageFrame(for placement: BarPlacement) -> CGRect {
         let x = container.minX + safeArea.leading
+        // The page, unlike the bar, does stay out of the ears: its content is not chrome the system insets.
         let height = max(0, contentHeight - barHeight)
         switch placement {
         case .top:

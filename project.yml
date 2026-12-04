@@ -83,6 +83,14 @@ targets:
     dependencies:
       - target: ZigzagIOS
 
+  ZigzagIOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: ZigzagIOSUITests
+    dependencies:
+      - target: ZigzagIOS
+
 schemes:
   ZigzagIOS:
     build:
@@ -95,3 +103,4 @@ schemes:
       config: Debug
       targets:
         - ZigzagIOSTests
+        - ZigzagIOSUITests

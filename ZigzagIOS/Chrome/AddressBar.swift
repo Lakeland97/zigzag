@@ -45,6 +45,7 @@ struct AddressBar: View {
             }
 
             TextField("Search or Enter Address", text: $model.addressText, selection: $selection)
+                .accessibilityIdentifier("ZigzagAddressField")
                 .textFieldStyle(.plain)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

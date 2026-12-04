@@ -80,6 +80,7 @@
 		E7704C008173A0E3DE40F685 /* ChromeLayoutSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42453242167D0A25DE07C6EA /* ChromeLayoutSettings.swift */; };
 		ECFEED09EC545C24467BB51F /* WKWebPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF522E904D154D8AA758E347 /* WKWebPage.swift */; };
 		F5A9076E37DF6AAEDD77DE3E /* ContentBlockingRules.json in Resources */ = {isa = PBXBuildFile; fileRef = 0993D45EB79AAFA477D2640C /* ContentBlockingRules.json */; };
+		F5BF83BDEC5FD8CE23F701B9 /* LauncherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F07883BF9189E970B36D97D9 /* LauncherTests.swift */; };
 		F5ECEDBFBB129C25E3CB7157 /* FindBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C805A720E253FBE105EC23B3 /* FindBar.swift */; };
 		F6F9EF3C6B340A41CD8C20C0 /* WebPageControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB3FD23A07BE04A15B1D4779 /* WebPageControls.swift */; };
 		F7727CAB0E21DEC4556996A5 /* WebNavigationPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274D5F2E946C261B4E7F570D /* WebNavigationPolicy.swift */; };
@@ -90,6 +91,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1AA65E9BB071B2CED88A5054 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 57CB675BF45D35873716FDF6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1817397AE37880FB24779EAB;
+			remoteInfo = ZigzagIOS;
+		};
 		5D3B47BDEE45D97032500DA4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 57CB675BF45D35873716FDF6 /* Project object */;
@@ -102,7 +110,6 @@
 /* Begin PBXFileReference section */
 		0096188894A287B9449F6C8F /* PageSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageSurface.swift; sourceTree = "<group>"; };
 		02277A9BF1ECD54C8C8B2E52 /* CompactSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSidebar.swift; sourceTree = "<group>"; };
-		47C4A7BA3BDA094B13387795 /* CompactSidebarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSidebarTests.swift; sourceTree = "<group>"; };
 		063D8B9553EC29B5221F82CA /* CodeHTML.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeHTML.swift; sourceTree = "<group>"; };
 		06C32D229D7710CFE36FD02D /* WebEngineThread.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebEngineThread.swift; sourceTree = "<group>"; };
 		0993D45EB79AAFA477D2640C /* ContentBlockingRules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ContentBlockingRules.json; sourceTree = "<group>"; };
@@ -127,6 +134,8 @@
 		3B95147773B42DF7FF76E433 /* LibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryTests.swift; sourceTree = "<group>"; };
 		3F9D3B7CB46D22C5D434A906 /* ProgressThrottle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressThrottle.swift; sourceTree = "<group>"; };
 		42453242167D0A25DE07C6EA /* ChromeLayoutSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeLayoutSettings.swift; sourceTree = "<group>"; };
+		470F9352698E08F4B50DDDC1 /* ZigzagIOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ZigzagIOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		47C4A7BA3BDA094B13387795 /* CompactSidebarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactSidebarTests.swift; sourceTree = "<group>"; };
 		4A239AC774DAB80D0F44035B /* BottomBarLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomBarLayout.swift; sourceTree = "<group>"; };
 		4B1460E5CB0F055B015A9F97 /* PictureInPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PictureInPicture.swift; sourceTree = "<group>"; };
 		53D87FF02F4B743CF9087E68 /* ContentBlockingRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentBlockingRules.swift; sourceTree = "<group>"; };
@@ -175,6 +184,7 @@
 		E7B3961C465AAEB618407AD3 /* HandoffKinds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandoffKinds.swift; sourceTree = "<group>"; };
 		E97390301DF9C87F58E101D0 /* WebFailure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebFailure.swift; sourceTree = "<group>"; };
 		EF522E904D154D8AA758E347 /* WKWebPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WKWebPage.swift; sourceTree = "<group>"; };
+		F07883BF9189E970B36D97D9 /* LauncherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherTests.swift; sourceTree = "<group>"; };
 		F2ED819A904D46DD7E1F04CC /* WebPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPage.swift; sourceTree = "<group>"; };
 		F3D26A08FB83237928E4FB0C /* WebEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebEngineTests.swift; sourceTree = "<group>"; };
 		F5BA691E0ED0B7789A196507 /* PadSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadSidebar.swift; sourceTree = "<group>"; };
@@ -198,7 +208,6 @@
 				076A1D632F806DFCDD252B4D /* Library */,
 				C08CA6A1E353AD12E78276E9 /* Resources */,
 				D44F76698D94C2CCF81A3C44 /* Settings */,
-				4696A73CFD44A76264EE81AD /* Shared */,
 				F51DC0DE24267E7700A04265 /* Web */,
 			);
 			path = ZigzagIOS;
@@ -232,13 +241,6 @@
 			path = Bookmarks;
 			sourceTree = "<group>";
 		};
-		4696A73CFD44A76264EE81AD /* Shared */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Shared;
-			sourceTree = "<group>";
-		};
 		4CE745AA3C75C3A05F9BB4CC /* ZigzagIOSTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -262,6 +264,7 @@
 			children = (
 				86B6223577AE3A2E789AC19E /* ZigzagIOS.app */,
 				689ED432FCBA1D5D00AC8A85 /* ZigzagIOSTests.xctest */,
+				470F9352698E08F4B50DDDC1 /* ZigzagIOSUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -341,6 +344,14 @@
 			path = Tabs;
 			sourceTree = "<group>";
 		};
+		B74607D371C4C144FD6FD296 /* ZigzagIOSUITests */ = {
+			isa = PBXGroup;
+			children = (
+				F07883BF9189E970B36D97D9 /* LauncherTests.swift */,
+			);
+			path = ZigzagIOSUITests;
+			sourceTree = "<group>";
+		};
 		B89FDE4153B5C4169FB07A7C /* Zigzag */ = {
 			isa = PBXGroup;
 			children = (
@@ -412,6 +423,7 @@
 				B89FDE4153B5C4169FB07A7C /* Zigzag */,
 				03153C3E26936AAFB0FC4B65 /* ZigzagIOS */,
 				4CE745AA3C75C3A05F9BB4CC /* ZigzagIOSTests */,
+				B74607D371C4C144FD6FD296 /* ZigzagIOSUITests */,
 				51032EAA8D8E4D54A0C0FF77 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -506,6 +518,24 @@
 			productReference = 689ED432FCBA1D5D00AC8A85 /* ZigzagIOSTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		8A78D333B725ACA9D89ADBAF /* ZigzagIOSUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9B58BBE6777E49C7754AA998 /* Build configuration list for PBXNativeTarget "ZigzagIOSUITests" */;
+			buildPhases = (
+				14990CB45D2FBDB0E8F2006D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				58772069D393012A86E50A2F /* PBXTargetDependency */,
+			);
+			name = ZigzagIOSUITests;
+			packageProductDependencies = (
+			);
+			productName = ZigzagIOSUITests;
+			productReference = 470F9352698E08F4B50DDDC1 /* ZigzagIOSUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -515,6 +545,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					8A78D333B725ACA9D89ADBAF = {
+						TestTargetID = 1817397AE37880FB24779EAB;
+					};
 				};
 			};
 			buildConfigurationList = 2981291120C1A61146394AA9 /* Build configuration list for PBXProject "ZigzagIOS" */;
@@ -533,6 +566,7 @@
 			targets = (
 				1817397AE37880FB24779EAB /* ZigzagIOS */,
 				8A11F53C6FDA03449DDD464D /* ZigzagIOSTests */,
+				8A78D333B725ACA9D89ADBAF /* ZigzagIOSUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -549,6 +583,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		14990CB45D2FBDB0E8F2006D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5BF83BDEC5FD8CE23F701B9 /* LauncherTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1EA24760018610F02020C6F8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -650,9 +692,30 @@
 			target = 1817397AE37880FB24779EAB /* ZigzagIOS */;
 			targetProxy = 5D3B47BDEE45D97032500DA4 /* PBXContainerItemProxy */;
 		};
+		58772069D393012A86E50A2F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1817397AE37880FB24779EAB /* ZigzagIOS */;
+			targetProxy = 1AA65E9BB071B2CED88A5054 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0B0FF4BB21492E5C061DDA8E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = wang.zigao.zigzag.ZigzagIOSUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ZigzagIOS;
+			};
+			name = Release;
+		};
 		457C8679CBB1CB527B3D812F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -712,6 +775,22 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		55ED9B3290229D1C0CDACB88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = wang.zigao.zigzag.ZigzagIOSUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ZigzagIOS;
+			};
+			name = Debug;
 		};
 		600DAC09A40FB13A7D2DD105 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -872,6 +951,15 @@
 			buildConfigurations = (
 				9C1D048087FE5A91ECB855CF /* Debug */,
 				8920AB849892D73FCB2A2CA0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9B58BBE6777E49C7754AA998 /* Build configuration list for PBXNativeTarget "ZigzagIOSUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55ED9B3290229D1C0CDACB88 /* Debug */,
+				0B0FF4BB21492E5C061DDA8E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

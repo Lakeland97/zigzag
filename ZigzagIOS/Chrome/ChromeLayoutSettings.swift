@@ -56,6 +56,23 @@ enum SidebarEdge: String, CaseIterable, Identifiable {
         get { UserDefaults.standard.string(forKey: "IOS.SidebarEdge").flatMap(SidebarEdge.init(rawValue:)) ?? .leading }
         set { UserDefaults.standard.set(newValue.rawValue, forKey: "IOS.SidebarEdge") }
     }
+
+    /// The side nearest the screen edge, where controls sit and where a pill opens from.
+    var outer: SidebarEdge { self }
+    /// The side nearest the page: the side a pill grows toward and a title reads toward.
+    var inner: SidebarEdge { self == .leading ? .trailing : .leading }
+    /// Whether the page is to the left of this sidebar. A pill always opens that way.
+    var pageIsLeft: Bool { self == .trailing }
+    /// The horizontal alignment a pill's contents are pinned to: the control cluster's side.
+    var outerAlignment: HorizontalAlignment { self == .leading ? .leading : .trailing }
+    /// The outer top corner, where a per-item badge sits so it stays by the same screen edge.
+    var outerTopCorner: Alignment { self == .leading ? .topLeading : .topTrailing }
+    /// The outer bottom corner, for a status dot that belongs to the same edge.
+    var outerBottomCorner: Alignment { self == .leading ? .bottomLeading : .bottomTrailing }
+    /// Nudges a corner badge into the tile, away from the screen edge.
+    var outwardBadgeNudge: CGFloat { self == .leading ? 2 : -2 }
+    /// A count badge's horizontal offset from a tile's centre, toward the tile's outer corner.
+    var outerBadgeOffset: CGFloat { self == .leading ? -12 : 12 }
 }
 
 extension EnvironmentValues {

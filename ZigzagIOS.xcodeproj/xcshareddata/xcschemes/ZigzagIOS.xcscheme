@@ -65,6 +65,17 @@
                ReferencedContainer = "container:ZigzagIOS.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8A78D333B725ACA9D89ADBAF"
+               BuildableName = "ZigzagIOSUITests.xctest"
+               BlueprintName = "ZigzagIOSUITests"
+               ReferencedContainer = "container:ZigzagIOS.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

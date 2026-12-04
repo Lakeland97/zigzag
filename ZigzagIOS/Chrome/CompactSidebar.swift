@@ -37,36 +37,6 @@ enum CompactRailSection: Hashable {
     case pinned
 }
 
-/// Which edge of the window the sidebar sits on.
-///
-/// The sidebar's controls belong to its **outside** — the side away from the page — so a control means the same thing
-/// in the same place relative to the screen edge whichever side the sidebar is on. `.leading` means the left edge and
-/// `.trailing` the right one.
-enum SidebarEdge: String, Hashable {
-    case leading
-    case trailing
-
-    /// The side nearest the screen edge, where the controls sit and where a pill opens from.
-    var outer: SidebarEdge { self }
-    /// The side nearest the page: the side a pill grows toward and a title reads toward.
-    var inner: SidebarEdge { self == .leading ? .trailing : .leading }
-
-    /// Whether the page is to the left of this sidebar. A pill always opens that way.
-    var pageIsLeft: Bool { self == .trailing }
-
-    /// The horizontal alignment a pill's contents are pinned to: the control cluster's side.
-    var outerAlignment: HorizontalAlignment { self == .leading ? .leading : .trailing }
-
-    /// The outer top corner, where a per-item badge sits so it stays by the same screen edge.
-    var outerTopCorner: Alignment { self == .leading ? .topLeading : .topTrailing }
-    /// The outer bottom corner, for a status dot that belongs to the same edge.
-    var outerBottomCorner: Alignment { self == .leading ? .bottomLeading : .bottomTrailing }
-    /// Nudges a corner badge into the tile, away from the screen edge.
-    var outwardBadgeNudge: CGFloat { self == .leading ? 2 : -2 }
-    /// A count badge's horizontal offset from a tile's centre, toward the tile's outer corner.
-    var outerBadgeOffset: CGFloat { self == .leading ? -12 : 12 }
-}
-
 /// A slot in a mirrored row, named from the sidebar's outside edge inward.
 enum CompactRowSlot: Hashable {
     /// Nearest the screen edge: the control cluster or the space's dot.

@@ -65,7 +65,8 @@ struct BarGeometryTests {
         let geometry = BarGeometry(container: screen, safeArea: notch, barHeight: height)
         let bar = geometry.barFrame(for: .bottom)
         // Ends exactly at the bottom safe edge (844 - 34), never under the home indicator.
-        #expect(bar.maxY == 844 - 34)
+        let bottomSafeEdge: CGFloat = 844 - 34
+        #expect(bar.maxY == bottomSafeEdge, "got \(String(format: "%.17g", bar.maxY)) want \(String(format: "%.17g", bottomSafeEdge))")
         #expect(bar.height == height)
         #expect(bar.width == 390)
     }
@@ -95,13 +96,14 @@ struct BarGeometryTests {
         let geometry = BarGeometry(container: rotated, safeArea: landscapeSafe, barHeight: height)
 
         let bottom = geometry.barFrame(for: .bottom)
-        #expect(bottom.maxY == 390 - 21)
-        #expect(bottom.minX == 47)
-        #expect(bottom.width == 844 - 47 - 47)
+        let expectedBottom: CGFloat = 390 - 21
+        #expect(bottom.maxY == expectedBottom)
+        #expect(bottom.minX == 0)
+        #expect(bottom.width == 844, "the bar spans the safe width, not the notch-inset width")
 
         let top = geometry.barFrame(for: .top)
         #expect(top.minY == 0)
-        #expect(top.minX == 47)
+        #expect(top.minX == 0)
     }
 
     @Test func aTallerBarShortensThePageByTheSameAmount() {

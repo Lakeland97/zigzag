@@ -6,13 +6,14 @@ import SwiftUI
 /// `NavigationSplitView` sidebar, and the tab overview becomes a grid in the detail column. Both read the same
 /// `BrowserModel`; nothing about a tab lives in a view.
 struct RootView: View {
-    @State private var model = BrowserModel(startURL: URL(string: "https://duckduckgo.com")!)
+    @State private var model = BrowserModel(startURL: RootView.startURL)
     @State private var store = LibraryStore.shared
     @FocusState private var addressFocused: Bool
     @State private var showingTabs = false
     @State private var padDestination: PadDestination = .browser
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.sidebarEdge) private var sidebarEdge
 
     // The shell owns the three layout choices once: Settings writes them through the contract's `stored`
     // setters, and these states mirror them so the bar and both sidebars change without a relaunch.
@@ -21,6 +22,14 @@ struct RootView: View {
     @State private var sidebarOrder: SidebarOrder = .topDown
 
     private var isRegular: Bool { sizeClass == .regular }
+
+    /// What a launch starts on. The UI test and a debugging session can point it somewhere else without touching code.
+    static var startURL: URL {
+        if let given = ProcessInfo.processInfo.environment["ZIGZAG_START_URL"], let url = URL(string: given) {
+            return url
+        }
+        return URL(string: "https://duckduckgo.com")!
+    }
 
     var body: some View {
         Group {
@@ -126,8 +135,7 @@ struct RootView: View {
     /// build never references a type this branch does not have.
     private var compactSidebarIfAvailable: AnyView? {
         guard sidebarStyle == .compact else { return nil }
-        // CompactSidebar.swift (ios-compact) is not on this branch yet: fall back to the full column.
-        return nil
+        return AnyView(CompactSidebarView(model: model, destination: $padDestination, edge: sidebarEdge))
     }
 
     private var browserDetail: some View {
