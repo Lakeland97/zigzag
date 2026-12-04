@@ -8,7 +8,7 @@ Resume point: merge the slice branches below into `ios-poc`, rebuild, then widen
 | web engine | `ios-web` | `ZigzagIOS/Web/` | **merged**, builds |
 | chrome | `ios-chrome` | `ZigzagIOS/Chrome/` | **merged**, builds |
 | library | `ios-library` | `ZigzagIOS/Library/` | **merged**, builds |
-| shared core | `ios-shared` | `ZigzagIOS/Shared/`, `project.yml`, `docs/ios-port/SHARED.md` | dispatched |
+| shared core | `ios-shared` | `project.yml`, `docs/ios-port/SHARED.md` | **merged**, 25 shared paths, builds |
 | handoff | `ios-handoff` | `ZigzagIOS/Handoff/`, `docs/ios-port/MATRIX.md` | **merged**, builds |
 | tests/CI | `ios-tests` | `ZigzagIOSTests/`, `.github/workflows/ios-poc.yml` | dispatched |
 
