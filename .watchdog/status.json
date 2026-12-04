@@ -1,1 +1,0 @@
-{"updated":"2026-12-04T03:45:00Z","phase":"merging","branch":"ios-poc","built":"library + web + handoff merged; app builds","policy":"no simulator boot until every slice is merged and the integrated app builds; one run pass at the end","inFlight":["ios-chrome","ios-shared","ios-tests"],"next":"merge shared, chrome, tests; then one launch"}
