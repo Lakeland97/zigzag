@@ -1,1 +1,1 @@
-{"updated":"baseline","phase":"skeleton","branch":"ios-poc","built":"ZigzagIOS builds for iphonesimulator","next":"fan out"}
+{"updated":"2026-12-04T02:10:00Z","phase":"fan-out","branch":"ios-poc","built":"ZigzagIOS builds for iphonesimulator","inFlight":["ios-web","ios-chrome","ios-library","ios-shared","ios-handoff","ios-tests"],"next":"merge slices, rebuild, run tests if a runtime arrives"}

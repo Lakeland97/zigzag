@@ -1,0 +1,22 @@
+# iOS port ledger
+
+Resume point: merge the slice branches below into `ios-poc`, rebuild, then widen the shared set.
+
+| Slice | Branch | Directory | State |
+|---|---|---|---|
+| skeleton | `ios-poc` | whole tree | **done**, builds for iphonesimulator |
+| web engine | `ios-web` | `ZigzagIOS/Web/` | dispatched |
+| chrome | `ios-chrome` | `ZigzagIOS/Chrome/` | dispatched |
+| library | `ios-library` | `ZigzagIOS/Library/` | dispatched |
+| shared core | `ios-shared` | `ZigzagIOS/Shared/`, `project.yml`, `docs/ios-port/SHARED.md` | dispatched |
+| handoff | `ios-handoff` | `ZigzagIOS/Handoff/`, `docs/ios-port/MATRIX.md` | dispatched |
+| tests/CI | `ios-tests` | `ZigzagIOSTests/`, `.github/workflows/ios-poc.yml` | dispatched |
+
+Human gates (cannot be closed here):
+
+1. An iOS simulator runtime or a device, to run rather than build. `xcodebuild -downloadPlatform iOS` was started.
+2. An Apple Developer team for device signing and TestFlight.
+3. App Store review decisions for a browser that shares WebKit but not Safari's extension model.
+4. Whether the port earns its maintenance cost: every shared Mac file needs a cross-patch check.
+
+Rules that keep this cheap on `main`: additive only, no Mac file moved, at most one-line import guards, all recorded in `SHARED.md`.
