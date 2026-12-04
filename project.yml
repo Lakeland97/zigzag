@@ -23,10 +23,32 @@ targets:
       # The iOS app itself, scanned as a folder: new files need no project edit.
       - path: ZigzagIOS
       # Shared, platform-neutral code the Mac app already has. Every file listed by hand so the
-      # set is reviewable and nothing AppKit-only slips in. See docs/ios-port/PORTING.md.
+      # set is reviewable and nothing AppKit-only slips in. See docs/ios-port/SHARED.md.
       - path: Zigzag/Passwords/PasswordGenerator.swift
       - path: Zigzag/Passwords/PublicSuffix.swift
       - path: Zigzag/Passwords/SecretString.swift
+      - path: Zigzag/Bookmarks/BookmarkTree.swift
+      - path: Zigzag/Tabs/TabTree.swift
+      - path: Zigzag/Session/TabStateCache.swift
+      - path: Zigzag/Web/CodeHTML.swift
+      - path: Zigzag/Web/JSONHTML.swift
+      - path: Zigzag/Web/PageFind.swift
+      - path: Zigzag/Web/PermissionPolicy.swift
+      - path: Zigzag/Web/ProgressThrottle.swift
+      - path: Zigzag/Web/OwnScripts.swift
+      - path: Zigzag/Web/BlockedScriptStandIns.swift
+      - path: Zigzag/Web/DarkReaderFixes.swift
+      - path: Zigzag/Sidebar/LiveFeed.swift
+      - path: Zigzag/Sidebar/CaptureToggle.swift
+      - path: Zigzag/Sidebar/EdgeHoverRouting.swift
+      - path: Zigzag/Design/EmojiSearch.swift
+      - path: Zigzag/Support/Words.swift
+      - path: Zigzag/Support/Cookieless.swift
+      - path: Zigzag/Support/SaveFailure.swift
+      - path: Zigzag/App/PowerSaving.swift
+      - path: Zigzag/Extensions/CRXPackage.swift
+      - path: Zigzag/Extensions/XPIPackage.swift
+      - path: Zigzag/Extensions/FirefoxManifest.swift
     info:
       path: ZigzagIOS/Info.plist
       properties:
